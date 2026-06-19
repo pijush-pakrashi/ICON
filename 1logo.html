@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Login</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter','Segoe UI',sans-serif;
+}
+S
+body{
+background:#f5f5f5;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+width:1200px;
+max-width:100%;
+background:#fff;
+border-radius:20px;
+overflow:hidden;
+display:flex;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== LEFT SIDE (Form) ===== */
+.left{
+width:50%;
+padding:60px 55px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.left h1{
+font-size:36px;
+font-weight:700;
+margin-bottom:12px;
+color:#1a1a2e;
+}
+
+.left > p{
+color:#666;
+line-height:1.7;
+margin-bottom:30px;
+font-size:15px;
+}
+
+label{
+font-size:14px;
+font-weight:600;
+margin-bottom:6px;
+display:block;
+color:#1a1a2e;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+input{
+width:100%;
+padding:14px 16px;
+border:1px solid #e0e0e0;
+border-radius:10px;
+font-size:15px;
+outline:none;
+transition:border-color 0.2s;
+color:#333;
+background:#fafafa;
+}
+
+input::placeholder{
+color:#b0b0b0;
+}
+
+input:focus{
+border-color:#3563ff;
+background:#fff;
+}
+
+.forgot{
+text-align:right;
+margin-bottom:22px;
+}
+
+.forgot a{
+text-decoration:none;
+color:#3563ff;
+font-size:14px;
+font-weight:500;
+}
+
+.forgot a:hover{
+text-decoration:underline;
+}
+
+.signin-btn{
+width:100%;
+padding:15px;
+background:#1a1a2e;
+color:#fff;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+margin-bottom:25px;
+transition:background 0.2s;
+}
+
+.signin-btn:hover{
+background:#2d2d4e;
+}
+
+.divider{
+display:flex;
+align-items:center;
+margin-bottom:22px;
+}
+
+.divider::before,
+.divider::after{
+content:"";
+flex:1;
+height:1px;
+background:#e0e0e0;
+}
+
+.divider span{
+margin:0 15px;
+color:#888;
+font-size:14px;
+}
+
+/* Desktop: social buttons stacked full-width */
+.social-buttons{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-bottom:25px;
+}
+
+.social-btn{
+width:100%;
+padding:13px 20px;
+border:none;
+background:#f5f5f7;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+font-weight:500;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+transition:background 0.2s;
+color:#333;
+}
+
+.social-btn:hover{
+background:#eaeaed;
+}
+
+.social-btn .google-icon{
+width:20px;
+height:20px;
+}
+
+.social-btn .facebook-icon{
+width:20px;
+height:20px;
+}
+
+/* Google "G" icon using SVG inline */
+.google-g{
+display:inline-flex;
+align-items:center;
+}
+
+.google-g svg{
+width:20px;
+height:20px;
+}
+
+.facebook-f{
+display:inline-flex;
+align-items:center;
+}
+
+.facebook-f svg{
+width:20px;
+height:20px;
+}
+
+.signup{
+text-align:center;
+margin-top:5px;
+color:#666;
+font-size:14px;
+}
+
+.signup a{
+text-decoration:none;
+color:#3563ff;
+font-weight:600;
+}
+
+.signup a:hover{
+text-decoration:underline;
+}
+
+.footer{
+text-align:center;
+margin-top:40px;
+font-size:12px;
+color:#b0b0b0;
+letter-spacing:1px;
+}
+
+/* ===== RIGHT SIDE (Image) ===== */
+.right{
+width:50%;
+}
+
+.right img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+/* ===== MOBILE IMAGE (Hidden on desktop) ===== */
+.mobile-image{
+display:none;
+}
+
+/* ===== RESPONSIVE (Mobile) ===== */
+@media(max-width:768px){
+
+.container{
+flex-direction:column;
+border-radius:16px;
+max-width:420px;
+}
+
+/* Hide desktop right image */
+.right{
+display:none;
+}
+
+/* Show mobile image at top */
+.mobile-image{
+display:block;
+padding:20px 20px 0 20px;
+}
+
+.mobile-image img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:14px;
+display:block;
+}
+
+.left{
+width:100%;
+padding:25px 25px 30px 25px;
+}
+
+.left h1{
+font-size:26px;
+margin-bottom:8px;
+}
+
+.left > p{
+font-size:14px;
+margin-bottom:20px;
+}
+
+label{
+font-size:13px;
+}
+
+input{
+padding:12px 14px;
+font-size:14px;
+}
+
+.signin-btn{
+padding:13px;
+font-size:15px;
+margin-bottom:20px;
+}
+
+/* Divider text changes */
+.divider span{
+font-size:13px;
+}
+
+/* Mobile: social buttons side by side */
+.social-buttons{
+flex-direction:row;
+gap:10px;
+}
+
+.social-btn{
+padding:12px 16px;
+font-size:14px;
+gap:8px;
+}
+
+.signup{
+font-size:13px;
+margin-top:15px;
+}
+
+.footer{
+margin-top:25px;
+font-size:11px;
+}
+}
+
+/* Small phones */
+@media(max-width:380px){
+.container{
+max-width:100%;
+}
+
+.left{
+padding:20px;
+}
+
+.left h1{
+font-size:22px;
+}
+
+.mobile-image img{
+height:160px;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Mobile image (shown only on small screens, at the top) -->
+<div class="mobile-image">
+<img src="floral-painting.png" alt="Floral Painting">
+</div>
+
+<div class="left">
+
+<h1>Welcome Back 👋</h1>
+
+<p>
+Today is a new day. It's your day. You shape it.<br>
+Sign in to start managing your projects.
+</p>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" placeholder="Example@email.com">
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" placeholder="At least 8 characters">
+</div>
+
+<div class="forgot">
+<a href="#">Forgot Password?</a>
+</div>
+
+<button class="signin-btn">
+Sign in
+</button>
+
+<div class="divider">
+<span>Or sign in with</span>
+</div>
+
+<div class="social-buttons">
+<button class="social-btn">
+<span class="google-g">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+</svg>
+</span>
+Google
+</button>
+
+<button class="social-btn">
+<span class="facebook-f">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 12c0-6.627-5.373-12-12-12S0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.875V12h3.328l-.532 3.469h-2.796v8.385C19.612 22.954 24 17.99 24 12z" fill="#1877F2"/>
+</svg>
+</span>
+Facebook
+</button>
+</div>
+
+<div class="signup">
+Don't you have an account?
+<a href="#">Sign up</a>
+</div>
+
+<div class="footer">
+© 2023 ALL RIGHTS RESERVED
+</div>
+
+</div>
+
+<!-- Desktop image (shown only on large screens, on the right) -->
+<div class="right">
+<img src="floral-painting.png" alt="Floral Painting">
+</div>
+
+</div>
+
+</body>
+</html>
